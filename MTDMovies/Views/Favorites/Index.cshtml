@@ -1,0 +1,46 @@
+﻿@model IEnumerable<MTDMovies.Models.Favorite>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/MainLayout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Movie.Title)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.User.Username)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AddedAt)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Movie.Title)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.User.Username)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.AddedAt)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.IDFavorite }) |
+            @Html.ActionLink("Details", "Details", new { id=item.IDFavorite }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.IDFavorite })
+        </td>
+    </tr>
+}
+
+</table>

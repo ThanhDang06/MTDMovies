@@ -1,0 +1,54 @@
+﻿@model MTDMovies.Models.Movie
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/MainLayout.cshtml";
+}
+
+<section class="movie-details py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Poster phim -->
+            <div class="col-md-4 mb-4">
+                <img src="@Model.Poster" class="img-fluid rounded shadow-sm" alt="@Model.Title" />
+            </div>
+
+            <!-- Thông tin phim -->
+            <div class="col-md-8">
+                <h1 class="fw-bold">@Model.Title</h1>
+                <p class="text-muted mb-2">
+                    Thể loại: <strong>@Model.Category?.Name</strong>
+                </p>
+                <p class="mb-3">
+                    <span class="badge bg-primary">@((Model.IsSeries) ? "Series" : "Phim lẻ")</span>
+                    <span class="badge bg-success">@((Model.IsPremium) ? "Premium" : "Miễn phí")</span>
+                </p>
+
+                <p class="lead">
+                    @(Model.Description ?? "Chưa có mô tả")
+                </p>
+
+                <!-- Trailer nếu có -->
+                @if (!string.IsNullOrEmpty(Model.TrailerUrl))
+                {
+                    <div class="mb-3">
+                        <video controls class="w-100 rounded shadow-sm">
+                            <source src="@Model.TrailerUrl" type="video/mp4" />
+                            Trình duyệt của bạn không hỗ trợ thẻ video.
+                        </video>
+                    </div>
+                }
+
+                <a href="@Url.Action("AllMovies","Movies")" class="btn btn-secondary me-2">Quay lại danh sách phim</a>
+                @* Nếu Admin muốn Edit:
+                    <a href="@Url.Action("Edit", "Movies", new { id = Model.IDMovie })" class="btn btn-primary">Sửa phim</a>
+                *@
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SEO Meta description -->
+@section MetaDescription{
+    <meta name="description" content="Xem chi tiết phim @Model.Title, thể loại @Model.Category?.Name, trải nghiệm xem phim online HD, chất lượng cao, miễn phí và Premium." />
+}

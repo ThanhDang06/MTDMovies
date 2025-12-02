@@ -1,0 +1,31 @@
+﻿
+@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/MainLayout.cshtml";
+}
+
+<div class="auth-wrapper">
+    <video autoplay muted loop class="bg-video">
+        <source src="~/Content/videos/bg.mp4" type="video/mp4">
+    </video>
+
+    <div class="auth-card fade-in">
+        <h1>Tạo tài khoản mới</h1>
+        <form asp-action="Register" method="post">
+            <div class="form-group">
+                <input type="text" name="FullName" placeholder="Họ và tên" required />
+            </div>
+            <div class="form-group">
+                <input type="email" name="Email" placeholder="Email" required />
+            </div>
+            <div class="form-group">
+                <input type="password" name="Password" placeholder="Mật khẩu" required />
+            </div>
+            <div class="form-group">
+                <input type="password" name="ConfirmPassword" placeholder="Xác nhận mật khẩu" required />
+            </div>
+            <button type="submit" class="btn-auth">Đăng ký</button>
+        </form>
+        <p>Đã có tài khoản? <a href="@Url.Action("Login")">Đăng nhập</a></p>
+    </div>
+</div>

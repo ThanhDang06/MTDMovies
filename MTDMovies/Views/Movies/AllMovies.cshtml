@@ -1,0 +1,36 @@
+﻿@model IEnumerable<MTDMovies.Models.Movie>
+@{
+    ViewBag.Title = "AllMovies";
+    Layout = "~/Views/Shared/MainLayout.cshtml";
+}
+
+<h2 class="mb-4">Danh sách tất cả phim</h2>
+
+<div class="row">
+    @if (Model != null && Model.Any())
+    {
+        foreach (var movie in Model)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card h-100">
+                    <img src="@movie.Poster" class="card-img-top" alt="@movie.Title" />
+                    <div class="card-body">
+                        <h5 class="card-title">@movie.Title</h5>
+                        <p class="card-text">
+                            @(movie.Description != null
+                                ? (movie.Description.Length > 50
+                                    ? movie.Description.Substring(0,50) + "..."
+                                    : movie.Description)
+                                : "Chưa có mô tả")
+                        </p>
+                        <a href="@Url.Action("Details","Movies", new { id = movie.IDMovie })" class="btn btn-primary btn-sm">Xem chi tiết</a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <p>Hiện chưa có phim nào.</p>
+    }
+</div>
